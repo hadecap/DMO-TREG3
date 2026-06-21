@@ -1,0 +1,39 @@
+{
+  "name": "dmo-logbook",
+  "version": "1.0.0",
+  "description": "DMO LogBook - KPI Monitoring System with modular architecture",
+  "main": "index.html",
+  "keywords": [
+    "kpi",
+    "monitoring",
+    "logbook",
+    "dashboard",
+    "analytics",
+    "vanilla-javascript"
+  ],
+  "scripts": {
+    "start": "npx http-server",
+    "serve": "npx live-server",
+    "build": "echo 'No build needed - pure HTML/CSS/JS'",
+    "deploy:firebase": "firebase deploy",
+    "deploy:github": "git add . && git commit -m 'Update' && git push"
+  },
+  "author": "Living in Telkom",
+  "license": "MIT",
+  "devDependencies": {
+    "firebase-tools": "^13.0.0",
+    "http-server": "^14.0.0",
+    "live-server": "^1.2.0"
+  },
+  "dependencies": {
+    "xlsx": "^0.18.5"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/username/dmo-logbook.git"
+  },
+  "bugs": {
+    "url": "https://github.com/username/dmo-logbook/issues"
+  },
+  "homepage": "https://github.com/username/dmo-logbook#readme"
+}

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DMO LogBook — KPI Monitoring</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/styles.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<div id="root"></div>
+
+<!-- ── Aplikasi dipecah per fitur. Urutan muat penting: data → core → state → fitur → shell → boot ── -->
+<script src="assets/js/00-data.js"></script>
+<script src="assets/js/01-core.js"></script>
+<script src="assets/js/02-state.js"></script>
+<script src="assets/js/03-auth.js"></script>
+<script src="assets/js/04-dashboard.js"></script>
+<script src="assets/js/05-tasks.js"></script>
+<script src="assets/js/06-monitor.js"></script>
+<script src="assets/js/07-reports.js"></script>
+<script src="assets/js/08-calendar.js"></script>
+<script src="assets/js/09-profile.js"></script>
+<script src="assets/js/10-access.js"></script>
+<script src="assets/js/11-sosmed.js"></script>
+<script src="assets/js/12-finance.js"></script>
+<script src="assets/js/13-layout.js"></script>
+<script src="assets/js/99-boot.js"></script>
+
+</body>
+</html>

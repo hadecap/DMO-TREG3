@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DMO TREG3 | Digital Marketing Operations</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+<!-- Loading Screen -->
+<div id="loader">
+  <div class="loader-inner">
+    <img src="Logo Indibiz.png" alt="Indibiz" class="loader-img" onerror="this.style.display='none'">
+    <div class="loader-logo">DMO <span>TREG3</span></div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+    <div class="loader-text">Memuat Dashboard…</div>
+  </div>
+</div>
+
+<!-- Toast container -->
+<div id="toastWrap"></div>
+
+<!-- Sidebar -->
+<aside id="sidebar" class="sidebar">
+  <div class="sidebar-header">
+    <div class="brand">
+      <span class="brand-logo-wrap">
+        <img src="Logo Indibiz.png" alt="Indibiz" class="brand-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <span class="brand-logo-fallback"><i class="fa-solid fa-chart-line"></i></span>
+      </span>
+      <span class="brand-name">DMO <em>TREG3</em></span>
+    </div>
+    <button id="sidebarToggle" class="sidebar-toggle"><i class="fa-solid fa-bars"></i></button>
+  </div>
+
+  <div class="sidebar-section-label">MAIN</div>
+  <nav class="sidebar-nav">
+    <a href="#" class="nav-item active" data-page="overview">
+      <i class="fa-solid fa-chart-pie"></i><span>Overview</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-section-label">SOCIAL MEDIA</div>
+  <nav class="sidebar-nav">
+    <div class="nav-group">
+      <a href="#" class="nav-item nav-parent" data-page="social-media">
+        <i class="fa-solid fa-share-nodes"></i><span>Social Media</span>
+        <i class="fa-solid fa-chevron-down nav-arrow"></i>
+      </a>
+      <div class="nav-children">
+        <a href="#" class="nav-child" data-page="social-media"><i class="fa-solid fa-share-nodes"></i>Sosmed</a>
+        <a href="#" class="nav-child" data-page="sm-kpi"><i class="fa-solid fa-bullseye"></i>KPI Sosmed</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="sidebar-section-label">ADS / PILAR 2</div>
+  <nav class="sidebar-nav">
+    <a href="#" class="nav-item" data-page="ads">
+      <i class="fa-solid fa-rectangle-ad"></i><span>Ads / Pilar 2</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-section-label">BRAND ACTIVATION</div>
+  <nav class="sidebar-nav">
+    <div class="nav-group">
+      <a href="#" class="nav-item nav-parent" data-page="brand-activation">
+        <i class="fa-solid fa-rocket"></i><span>Brand Activation</span>
+        <i class="fa-solid fa-chevron-down nav-arrow"></i>
+      </a>
+      <div class="nav-children">
+        <a href="#" class="nav-child" data-page="ba-kol"><i class="fa-solid fa-star"></i>KOL Performance</a>
+        <a href="#" class="nav-child" data-page="ba-event"><i class="fa-solid fa-calendar-check"></i>Event Activation</a>
+        <a href="#" class="nav-child" data-page="ba-sobiz"><i class="fa-solid fa-store"></i>Sobiz Performance</a>
+        <a href="#" class="nav-child" data-page="ba-webinar"><i class="fa-solid fa-video"></i>Webinar Online</a>
+        <a href="#" class="nav-child" data-page="ba-media"><i class="fa-solid fa-newspaper"></i>Enterprise Media Engagement</a>
+        <a href="#" class="nav-child" data-page="ba-sentiment"><i class="fa-solid fa-heart-pulse"></i>Brand Sentiment</a>
+        <a href="#" class="nav-child" data-page="ba-joinx"><i class="fa-solid fa-database"></i>Data Base Joinx</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="sidebar-section-label">ANALYTICS</div>
+  <nav class="sidebar-nav">
+    <a href="#" class="nav-item" data-page="area-comparison">
+      <i class="fa-solid fa-code-compare"></i><span>Area Comparison</span>
+    </a>
+    <a href="#" class="nav-item" data-page="kpi">
+      <i class="fa-solid fa-gauge-high"></i><span>KPI Monitoring</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-section-label">MANAGEMENT</div>
+  <nav class="sidebar-nav">
+    <a href="#" class="nav-item" data-page="reports">
+      <i class="fa-solid fa-file-chart-column"></i><span>Reports</span>
+    </a>
+    <a href="#" class="nav-item" data-page="data-input">
+      <i class="fa-solid fa-database"></i><span>Data Input</span>
+    </a>
+    <a href="#" class="nav-item" data-page="settings">
+      <i class="fa-solid fa-gear"></i><span>Settings</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="user-avatar-sm">T3</div>
+      <div class="user-info-sm">
+        <div class="user-name-sm">Admin DMO</div>
+        <div class="user-role-sm">TREG 3</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- Main Wrapper -->
+<div id="mainWrapper" class="main-wrapper">
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <button id="mobileSidebarToggle" class="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+      <div class="page-breadcrumb">
+        <span id="pageTitle">Overview</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Cari...">
+      </div>
+      <div class="header-clock" id="headerClock">--:--:--</div>
+      <button class="dark-mode-btn" id="darkModeToggle" title="Mode Gelap">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+      <div class="notif-btn">
+        <i class="fa-solid fa-bell"></i>
+        <span class="notif-badge">3</span>
+      </div>
+      <div class="user-profile">
+        <div class="user-avatar">T3</div>
+        <div class="user-info">
+          <div class="user-name">Admin DMO</div>
+          <div class="user-role">TREG 3</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Pages Container -->
+  <main class="page-container">
+
+    <!-- ====== OVERVIEW PAGE ====== -->
+    <div id="page-overview" class="page active">
+      <div class="page-header">
+        <h1>Marketing Operations Overview <span class="data-badge"><i class="fa-solid fa-circle-check"></i> Data Excel</span></h1>
+        <div class="header-actions">
+          <select class="filter-select year-switch" id="yearSwitch"><option>2060</option><option>2059</option><option>2058</option><option>2057</option><option>2056</option><option>2055</option><option>2054</option><option>2053</option><option>2052</option><option>2051</option><option>2050</option><option>2049</option><option>2048</option><option>2047</option><option>2046</option><option>2045</option><option>2044</option><option>2043</option><option>2042</option><option>2041</option><option>2040</option><option>2039</option><option>2038</option><option>2037</option><option>2036</option><option>2035</option><option>2034</option><option>2033</option><option>2032</option><option>2031</option><option>2030</option><option>2029</option><option>2028</option><option>2027</option><option selected>2026</option><option>2025</option><option>2024</option></select>
+          <select class="filter-select"><option>All Month</option><option>Jan</option><option>Feb</option><option>Mar</option><option>Apr</option><option>Mei</option><option>Jun</option><option>Jul</option><option>Agu</option><option>Sep</option><option>Okt</option><option>Nov</option><option>Des</option></select>
+          <select class="filter-select"><option>All Area</option><option>Area 1</option><option>Area 2</option></select>
+        </div>
+      </div>
+
+      <div class="insight-bar" id="ovrInsight"></div>
+
+      <!-- Summary Cards -->
+      <div class="cards-grid">
+        <div class="stat-card" style="--accent:#6366f1">
+          <div class="stat-card-icon"><i class="fa-solid fa-eye"></i></div>
+          <div class="stat-card-body">
+            <div class="stat-label">Total Impression</div>
+            <div class="stat-value" id="ovrImpression" data-target="0">0</div>
+            <div class="stat-change up" id="ovrImpressionChg"><i class="fa-solid fa-arrow-trend-up"></i> YTD Ads</div>
+          </div>
+          <div class="stat-sparkline"><canvas id="spark1"></canvas></div>
+        </div>
+        <div class="stat-card" style="--accent:#0ea5e9">
+          <div class="stat-card-icon"><i class="fa-solid fa-arrow-pointer"></i></div>
+          <div class="stat-card-body">
+            <div class="stat-label">Total Traffic</div>
+            <div class="stat-value" id="ovrTraffic" data-target="0">0</div>
+            <div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> Click YTD</div>
+          </div>
+          <div class="stat-sparkline"><canvas id="spark2"></canvas></div>
+        </div>
+        <div class="stat-card" style="--accent:#10b981">
+          <div class="stat-card-icon"><i class="fa-solid fa-user-plus"></i></div>
+          <div class="stat-card-body">
+            <div class="stat-label">Total Leads</div>
+            <div class="stat-value" id="ovrLeads" data-target="0">0</div>
+            <div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> Leads YTD</div>
+          </div>
+          <div class="stat-sparkline"><canvas id="spark3"></canvas></div>
+        </div>
+        <div class="stat-card" style="--accent:#f59e0b">
+          <div class="stat-card-icon"><i class="fa-solid fa-sack-dollar"></i></div>
+          <div class="stat-card-body">
+            <div class="stat-label">Total Sales (PS)</div>
+            <div class="stat-value" id="ovrSales" data-target="0">0</div>
+            <div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> Penjualan YTD</div>
+          </div>
+          <div class="stat-sparkline"><canvas id="spark4"></canvas></div>
+        </div>
+        <div class="stat-card" style="--accent:#ec4899">
+          <div class="stat-card-icon"><i class="fa-solid fa-heart"></i></div>
+          <div class="stat-card-body">
+            <div class="stat-label">Total Engagement</div>
+            <div class="stat-value" id="ovrEngagement" data-target="0">0</div>
+            <div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> Sosmed YTD</div>
+          </div>
+          <div class="stat-sparkline"><canvas id="spark5"></canvas></div>
+        </div>
+        <div class="stat-card" style="--accent:#8b5cf6">
+          <div class="stat-card-icon"><i class="fa-solid fa-users"></i></div>
+          <div class="stat-card-body">
+            <div class="stat-label">Total Followers</div>
+            <div class="stat-value" id="ovrFollowers" data-target="0">0</div>
+            <div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> Semua platform</div>
+          </div>
+          <div class="stat-sparkline"><canvas id="spark6"></canvas></div>
+        </div>
+        <div class="stat-card" style="--accent:#ef4444">
+          <div class="stat-card-icon"><i class="fa-solid fa-credit-card"></i></div>
+          <div class="stat-card-body">
+            <div class="stat-label">Total Spend Ads</div>
+            <div class="stat-value" id="ovrSpend" data-target="0" data-prefix="Rp">0</div>
+            <div class="stat-change down"><i class="fa-solid fa-arrow-trend-down"></i> Budget YTD</div>
+          </div>
+          <div class="stat-sparkline"><canvas id="spark7"></canvas></div>
+        </div>
+        <div class="stat-card" style="--accent:#14b8a6">
+          <div class="stat-card-icon"><i class="fa-solid fa-dollar-sign"></i></div>
+          <div class="stat-card-body">
+            <div class="stat-label">CPS</div>
+            <div class="stat-value" id="ovrCPS" data-target="0" data-prefix="Rp">0</div>
+            <div class="stat-change down"><i class="fa-solid fa-arrow-trend-down"></i> Cost / Sales</div>
+          </div>
+          <div class="stat-sparkline"><canvas id="spark8"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="charts-row">
+        <div class="chart-card funnel-card">
+          <div class="chart-card-header"><div><h3>Marketing Funnel</h3><p>Conversion flow dari Impression ke Sales</p></div></div>
+          <div class="funnel-visual" id="ovrFunnel"></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div><h3>Monthly Trend</h3><p id="ovrTrendSub">Januari – Desember</p></div>
+            <div class="chart-legend">
+              <span class="legend-dot" style="background:#6366f1"></span>Impression
+              <span class="legend-dot" style="background:#10b981"></span>Leads
+              <span class="legend-dot" style="background:#f59e0b"></span>Sales
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="trendChart"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Platform & Area Row -->
+      <div class="charts-row three-col">
+        <div class="chart-card">
+          <div class="chart-card-header"><div><h3>Platform Share</h3><p>Engagement by Platform</p></div></div>
+          <div class="chart-wrap"><canvas id="platformChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-header"><div><h3>Area Performance</h3><p>Followers & Engagement per Area</p></div></div>
+          <div class="chart-wrap"><canvas id="areaChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-header"><div><h3>Spend Efficiency</h3><p>CPL / CPS Trend</p></div></div>
+          <div class="chart-wrap"><canvas id="efficiencyChart"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== ADS PAGE ====== -->
+    <div id="page-ads" class="page">
+      <div class="page-header">
+        <h1>Ads / Pilar 2 Dashboard <span class="data-badge"><i class="fa-solid fa-circle-check"></i> Data Excel</span></h1>
+        <div class="header-actions">
+          <select class="filter-select year-switch" id="yearSwitchAds"><option>2060</option><option>2059</option><option>2058</option><option>2057</option><option>2056</option><option>2055</option><option>2054</option><option>2053</option><option>2052</option><option>2051</option><option>2050</option><option>2049</option><option>2048</option><option>2047</option><option>2046</option><option>2045</option><option>2044</option><option>2043</option><option>2042</option><option>2041</option><option>2040</option><option>2039</option><option>2038</option><option>2037</option><option>2036</option><option>2035</option><option>2034</option><option>2033</option><option>2032</option><option>2031</option><option>2030</option><option>2029</option><option>2028</option><option>2027</option><option selected>2026</option><option>2025</option><option>2024</option></select>
+          <select class="filter-select"><option>All Month</option><option>Q1</option><option>Q2</option><option>Q3</option><option>Q4</option></select>
+          <select class="filter-select"><option>All Area</option><option>Area 1</option><option>Area 2</option></select>
+          <button class="btn-danger btn-sm" id="btnResetAdsData" title="Hapus semua input ads manual"><i class="fa-solid fa-trash"></i> Reset Data</button>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <div class="stat-card sm" style="--accent:#6366f1"><div class="stat-card-icon"><i class="fa-solid fa-eye"></i></div><div class="stat-card-body"><div class="stat-label">Impression</div><div class="stat-value small" id="adsImpression" data-target="0">0</div><div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> YTD</div></div></div>
+        <div class="stat-card sm" style="--accent:#0ea5e9"><div class="stat-card-icon"><i class="fa-solid fa-arrow-pointer"></i></div><div class="stat-card-body"><div class="stat-label">Traffic (Click)</div><div class="stat-value small" id="adsTraffic" data-target="0">0</div><div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> YTD</div></div></div>
+        <div class="stat-card sm" style="--accent:#10b981"><div class="stat-card-icon"><i class="fa-solid fa-user-plus"></i></div><div class="stat-card-body"><div class="stat-label">Leads</div><div class="stat-value small" id="adsLeads" data-target="0">0</div><div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> YTD</div></div></div>
+        <div class="stat-card sm" style="--accent:#f59e0b"><div class="stat-card-icon"><i class="fa-solid fa-user-check"></i></div><div class="stat-card-body"><div class="stat-label">Valid Leads</div><div class="stat-value small" id="adsValid" data-target="0">0</div><div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> YTD</div></div></div>
+        <div class="stat-card sm" style="--accent:#ec4899"><div class="stat-card-icon"><i class="fa-solid fa-shield-check"></i></div><div class="stat-card-body"><div class="stat-label">Verified Leads</div><div class="stat-value small" id="adsVerified" data-target="0">0</div><div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> YTD</div></div></div>
+        <div class="stat-card sm" style="--accent:#8b5cf6"><div class="stat-card-icon"><i class="fa-solid fa-handshake"></i></div><div class="stat-card-body"><div class="stat-label">Agree</div><div class="stat-value small" id="adsAgree" data-target="0">0</div><div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> YTD</div></div></div>
+        <div class="stat-card sm" style="--accent:#ef4444"><div class="stat-card-icon"><i class="fa-solid fa-sack-dollar"></i></div><div class="stat-card-body"><div class="stat-label">Sales (PS)</div><div class="stat-value small" id="adsSales" data-target="0">0</div><div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> YTD</div></div></div>
+        <div class="stat-card sm" style="--accent:#14b8a6"><div class="stat-card-icon"><i class="fa-solid fa-wallet"></i></div><div class="stat-card-body"><div class="stat-label">Total Spend</div><div class="stat-value small" id="adsSpend" data-target="0" data-prefix="Rp">0</div><div class="stat-change down"><i class="fa-solid fa-arrow-trend-down"></i> YTD</div></div></div>
+      </div>
+
+      <!-- KPI Formula Cards -->
+      <div class="formula-row">
+        <div class="formula-card">
+          <div class="formula-icon" style="background:#6366f115;color:#6366f1"><i class="fa-solid fa-computer-mouse"></i></div>
+          <div class="formula-body"><div class="formula-label">CPC</div><div class="formula-value" id="fCPC">Rp 0</div><div class="formula-desc">Spent ÷ Traffic</div></div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-icon" style="background:#10b98115;color:#10b981"><i class="fa-solid fa-user-tag"></i></div>
+          <div class="formula-body"><div class="formula-label">CPL</div><div class="formula-value" id="fCPL">Rp 0</div><div class="formula-desc">Spent ÷ Leads</div></div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-icon" style="background:#f59e0b15;color:#f59e0b"><i class="fa-solid fa-chart-line"></i></div>
+          <div class="formula-body"><div class="formula-label">CPS</div><div class="formula-value" id="fCPS">Rp 0</div><div class="formula-desc">Spent ÷ Sales</div></div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-icon" style="background:#ec489915;color:#ec4899"><i class="fa-solid fa-percent"></i></div>
+          <div class="formula-body"><div class="formula-label">CTR</div><div class="formula-value" id="fCTR">0%</div><div class="formula-desc">Traffic ÷ Impression</div></div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-icon" style="background:#0ea5e915;color:#0ea5e9"><i class="fa-solid fa-arrow-right-to-bracket"></i></div>
+          <div class="formula-body"><div class="formula-label">Lead Rate</div><div class="formula-value" id="fLeadRate">0%</div><div class="formula-desc">Leads ÷ Traffic</div></div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-icon" style="background:#8b5cf615;color:#8b5cf6"><i class="fa-solid fa-trophy"></i></div>
+          <div class="formula-body"><div class="formula-label">Close Rate</div><div class="formula-value" id="fCloseRate">0%</div><div class="formula-desc">Sales ÷ Leads</div></div>
+        </div>
+      </div>
+
+      <div class="charts-row">
+        <div class="chart-card">
+          <div class="chart-card-header"><div><h3>Spend vs Sales</h3><p id="adsSpendSub">Bulanan</p></div></div>
+          <div class="chart-wrap"><canvas id="spendSalesChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-header"><div><h3>Leads &amp; Sales Trend</h3><p id="adsLeadsSub">Bulanan</p></div></div>
+          <div class="chart-wrap"><canvas id="leadsSalesChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="charts-row">
+        <div class="chart-card">
+          <div class="chart-card-header"><div><h3>Funnel Conversion Rate</h3><p>Persentase konversi tiap tahap</p></div></div>
+          <div class="chart-wrap"><canvas id="conversionChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-header"><div><h3>CPC / CPL / CPS Trend</h3><p>Efisiensi biaya per bulan</p></div></div>
+          <div class="chart-wrap"><canvas id="cpcChart"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== SOCIAL MEDIA PAGE ====== -->
+    <div id="page-social-media" class="page">
+      <div class="page-header">
+        <h1>Social Media Dashboard <span class="data-badge"><i class="fa-solid fa-circle-check"></i> Data Excel</span></h1>
+        <div class="header-actions">
+          <select class="filter-select year-switch" id="yearSwitchSM"><option>2060</option><option>2059</option><option>2058</option><option>2057</option><option>2056</option><option>2055</option><option>2054</option><option>2053</option><option>2052</option><option>2051</option><option>2050</option><option>2049</option><option>2048</option><option>2047</option><option>2046</option><option>2045</option><option>2044</option><option>2043</option><option>2042</option><option>2041</option><option>2040</option><option>2039</option><option>2038</option><option>2037</option><option>2036</option><option>2035</option><option>2034</option><option>2033</option><option>2032</option><option>2031</option><option>2030</option><option>2029</option><option>2028</option><option>2027</option><option selected>2026</option><option>2025</option></select>
+          <button class="btn-danger btn-sm" id="btnResetSmData" title="Hapus semua input sosmed manual & target KPI"><i class="fa-solid fa-trash"></i> Reset Data</button>
+        </div>
+      </div>
+
+      <!-- AREA SEGMENT: All Area = Area 1 + Area 2 -->
+      <div class="seg-tabs" id="smSegTabs">
+        <button class="seg-tab active" data-seg="all"><i class="fa-solid fa-layer-group"></i> Semua Area</button>
+        <button class="seg-tab" data-seg="1"><i class="fa-solid fa-1"></i> Area 1</button>
+        <button class="seg-tab" data-seg="2"><i class="fa-solid fa-2"></i> Area 2</button>
+      </div>
+
+      <!-- PLATFORM REPORTING TABS -->
+      <div class="platform-tabs" id="smPlatformTabs">
+        <button class="ptab active" data-plat="Ringkasan"><i class="fa-solid fa-grip"></i> Ringkasan</button>
+        <button class="ptab" data-plat="Instagram" style="--pc:#e1306c"><i class="fa-brands fa-instagram"></i> Instagram</button>
+        <button class="ptab" data-plat="Facebook" style="--pc:#1877f2"><i class="fa-brands fa-facebook"></i> Facebook</button>
+        <button class="ptab" data-plat="TikTok" style="--pc:#111"><i class="fa-brands fa-tiktok"></i> TikTok</button>
+        <button class="ptab" data-plat="Youtube" style="--pc:#ff0000"><i class="fa-brands fa-youtube"></i> YouTube</button>
+        <button class="ptab" data-plat="Twitter" style="--pc:#1da1f2"><i class="fa-brands fa-x-twitter"></i> Twitter/X</button>
+        <button class="ptab" data-plat="Linkedin" style="--pc:#0077b5"><i class="fa-brands fa-linkedin"></i> LinkedIn</button>
+      </div>
+
+      <div class="scope-note" id="smScopeNote"></div>
+
+      <!-- DYNAMIC STAT CARDS (4 metrics for current scope) -->
+      <div class="cards-grid four-col" id="smStatCards"></div>
+
+      <!-- EDITABLE SOSMED KPI -->
+      <div class="sm-kpi-card">
+        <div class="sm-kpi-head">
+          <div>
+            <h3><i class="fa-solid fa-bullseye"></i> KPI Sosmed</h3>
+            <p>Target bisa diubah. Status dihitung dari hasil: <b>Kurang</b> / <b>Pas</b> / <b>Lebih</b>.</p>
+          </div>
+          <span class="kpi-scope-badge" id="smKpiScope">Semua Area &bull; Ringkasan</span>
+        </div>
+        <div class="sm-kpi-grid" id="smKpiGrid"></div>
+        <div class="ba-input-actions">
+          <button class="btn-export" id="btnSaveSmKpi"><i class="fa-solid fa-floppy-disk"></i> Simpan Target KPI</button>
+          <button class="btn-ghost" id="btnResetSmKpi"><i class="fa-solid fa-rotate-left"></i> Reset Target</button>
+        </div>
+      </div>
+
+      <div class="insight-bar" id="smInsight"></div>
+
+      <div class="charts-row">
+        <div class="chart-card">
+          <div class="chart-card-header"><div><h3 id="smChart1Title">Followers Growth</h3><p id="smChart1Sub">Per bulan</p></div></div>
+          <div class="chart-wrap"><canvas id="followersChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-header"><div><h3 id="smChart2Title">Engagement Trend</h3><p id="smChart2Sub">Per bulan</p></div></div>
+          <div class="chart-wrap"><canvas id="engagementChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="charts-row">
+        <div class="chart-card">
+          <div class="chart-card-header"><div><h3 id="smChart3Title">Impression</h3><p id="smChart3Sub">Per bulan</p></div></div>
+          <div class="chart-wrap"><canvas id="impSmChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-header"><div><h3 id="smChart4Title">Total Post</h3><p id="smChart4Sub">Per bulan</p></div></div>
+          <div class="chart-wrap"><canvas id="postSmChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="charts-row" id="smShareRow">
+        <div class="chart-card">
+          <div class="chart-card-header"><div><h3 id="smShareTitle">Platform Share</h3><p>Engagement per platform</p></div></div>
+          <div class="chart-wrap"><canvas id="platformShareChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-header">
+          <h3 id="smTableTitle">Tabel Bulanan</h3>
+          <button class="btn-export" data-export="smTable"><i class="fa-solid fa-download"></i> Export CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Bulan</th><th>Followers</th><th>Total Post</th><th>Impression</th><th>Engagement</th><th>ER %</th></tr>
+            </thead>
+            <tbody id="smTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== AREA COMPARISON PAGE ====== -->
+    <div id="page-area-comparison" class="page">
+      <div class="page-header">
+        <h1>Area Comparison <span class="data-badge"><i class="fa-solid fa-circle-check"></i> Data Excel</span></h1>
+        <div class="header-actions">
+          <select class="filter-select year-switch" id="yearSwitchArea"><option>2060</option><option>2059</option><option>2058</option><option>2057</option><option>2056</option><option>2055</option><option>2054</option><option>2053</option><option>2052</option><option>2051</option><option>2050</option><option>2049</option><option>2048</option><option>2047</option><option>2046</option><option>2045</option><option>2044</option><option>2043</option><option>2042</option><option>2041</option><option>2040</option><option>2039</option><option>2038</option><option>2037</option><option>2036</option><option>2035</option><option>2034</option><option>2033</option><option>2032</option><option>2031</option><option>2030</option><option>2029</option><option>2028</option><option>2027</option><option selected>2026</option><option>2025</option></select>
+        </div>
+      </div>
+
+      <div class="area-hero">
+        <div class="area-hero-card area1">
+          <div class="area-hero-label">Area 1 – Jateng DIY</div>
+          <div class="area-hero-stats">
+            <div class="ah-stat"><span>Followers</span><strong id="a1Foll">0</strong></div>
+            <div class="ah-stat"><span>Engagement</span><strong id="a1Eng">0</strong></div>
+            <div class="ah-stat"><span>Impression</span><strong id="a1Imp">0</strong></div>
+            <div class="ah-stat"><span>Total Post</span><strong id="a1Post">0</strong></div>
+          </div>
+        </div>
+        <div class="vs-badge">VS</div>
+        <div class="area-hero-card area2">
+          <div class="area-hero-label">Area 2 – JBN</div>
+          <div class="area-hero-stats">
+            <div class="ah-stat"><span>Followers</span><strong id="a2Foll">0</strong></div>
+            <div class="ah-stat"><span>Engagement</span><strong id="a2Eng">0</strong></div>
+            <div class="ah-stat"><span>Impression</span><strong id="a2Imp">0</strong></div>
+            <div class="ah-stat"><span>Total Post</span><strong id="a2Post">0</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="charts-row">
+        <div class="chart-card">
+          <div class="chart-card-header"><div><h3>Engagement Comparison</h3><p>Area 1 vs Area 2</p></div></div>
+          <div class="chart-wrap"><canvas id="engAreaChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-header"><div><h3>Followers Growth</h3><p>Area 1 vs Area 2</p></div></div>
+          <div class="chart-wrap"><canvas id="follAreaChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="charts-row">
+        <div class="chart-card">
+          <div class="chart-card-header"><div><h3>Impression Comparison</h3><p>Area 1 vs Area 2</p></div></div>
+          <div class="chart-wrap"><canvas id="impAreaChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-header"><div><h3>Total Post Comparison</h3><p>Area 1 vs Area 2</p></div></div>
+          <div class="chart-wrap"><canvas id="postAreaChart"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== KPI MONITORING PAGE ====== -->
+    <div id="page-kpi" class="page">
+      <div class="page-header">
+        <h1>KPI Monitoring <span class="data-badge"><i class="fa-solid fa-circle-check"></i> Data Excel</span></h1>
+        <div class="header-actions">
+          <select class="filter-select year-switch" id="yearSwitchKpi"><option>2060</option><option>2059</option><option>2058</option><option>2057</option><option>2056</option><option>2055</option><option>2054</option><option>2053</option><option>2052</option><option>2051</option><option>2050</option><option>2049</option><option>2048</option><option>2047</option><option>2046</option><option>2045</option><option>2044</option><option>2043</option><option>2042</option><option>2041</option><option>2040</option><option>2039</option><option>2038</option><option>2037</option><option>2036</option><option>2035</option><option>2034</option><option>2033</option><option>2032</option><option>2031</option><option>2030</option><option>2029</option><option>2028</option><option>2027</option><option selected>2026</option><option>2025</option><option>2024</option></select>
+        </div>
+      </div>
+      <div class="section-note"><i class="fa-solid fa-circle-info"></i> Actual diambil otomatis dari data Excel (YTD). Target dapat diubah di Settings.</div>
+      <div class="kpi-sections" id="kpiSections"></div>
+    </div>
+
+    <!-- ====== REPORTS PAGE ====== -->
+    <div id="page-reports" class="page">
+      <div class="page-header">
+        <h1>Reports</h1>
+        <div class="header-actions">
+          <select class="filter-select year-switch" id="yearSwitchRep"><option>2060</option><option>2059</option><option>2058</option><option>2057</option><option>2056</option><option>2055</option><option>2054</option><option>2053</option><option>2052</option><option>2051</option><option>2050</option><option>2049</option><option>2048</option><option>2047</option><option>2046</option><option>2045</option><option>2044</option><option>2043</option><option>2042</option><option>2041</option><option>2040</option><option>2039</option><option>2038</option><option>2037</option><option>2036</option><option>2035</option><option>2034</option><option>2033</option><option>2032</option><option>2031</option><option>2030</option><option>2029</option><option>2028</option><option>2027</option><option selected>2026</option><option>2025</option><option>2024</option></select>
+        </div>
+      </div>
+
+      <div class="report-tabs">
+        <button class="report-tab active" data-report="monthly">Monthly Report</button>
+        <button class="report-tab" data-report="quarterly">Quarterly Report</button>
+        <button class="report-tab" data-report="ytd">YTD Report</button>
+      </div>
+
+      <div class="report-content" id="report-monthly">
+        <div class="report-header-bar">
+          <h3 id="reportTitle">Performance Report – Ads Pilar 2</h3>
+          <div class="export-btns">
+            <button class="btn-export pdf" onclick="window.print()"><i class="fa-solid fa-file-pdf"></i> Print / PDF</button>
+            <button class="btn-export excel" data-export="reportTable"><i class="fa-solid fa-file-excel"></i> Export CSV</button>
+          </div>
+        </div>
+        <div class="table-card">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr id="reportHead"></tr></thead>
+              <tbody id="reportBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== BRAND ACTIVATION OVERVIEW ====== -->
+    <div id="page-brand-activation" class="page">
+      <div class="page-header">
+        <h1>Brand Activation Management <span class="data-badge"><i class="fa-solid fa-circle-check"></i> Data Excel 2026</span></h1>
+      </div>
+      <div class="cards-grid four-col">
+        <div class="stat-card sm" style="--accent:#6366f1"><div class="stat-card-icon"><i class="fa-solid fa-star"></i></div><div class="stat-card-body"><div class="stat-label">Total KOL YTD</div><div class="stat-value small" data-target="88">0</div><div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> Konten KOL</div></div></div>
+        <div class="stat-card sm" style="--accent:#0ea5e9"><div class="stat-card-icon"><i class="fa-solid fa-calendar-check"></i></div><div class="stat-card-body"><div class="stat-label">Event YTD</div><div class="stat-value small" data-target="12">0</div><div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> Aktivasi event</div></div></div>
+        <div class="stat-card sm" style="--accent:#10b981"><div class="stat-card-icon"><i class="fa-solid fa-store"></i></div><div class="stat-card-body"><div class="stat-label">Sobiz Registrasi</div><div class="stat-value small" data-target="39">0</div><div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> YTD</div></div></div>
+        <div class="stat-card sm" style="--accent:#f59e0b"><div class="stat-card-icon"><i class="fa-solid fa-heart-pulse"></i></div><div class="stat-card-body"><div class="stat-label">Brand Mention</div><div class="stat-value small" data-target="2533">0</div><div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> YTD</div></div></div>
+      </div>
+      <div class="ba-welcome-card">
+        <div class="ba-welcome-icon"><i class="fa-solid fa-rocket"></i></div>
+        <div class="ba-welcome-content">
+          <h2>Brand Activation Management</h2>
+          <p>Kelola seluruh aktivitas brand activation — dari KOL, event, Sobiz, webinar, media engagement, hingga sentimen brand — dalam satu dashboard terintegrasi. Setiap menu memiliki form input dan tabel manajemen data tersimpan otomatis di browser.</p>
+          <div class="ba-menu-pills">
+            <span class="ba-pill" data-goto="ba-kol"><i class="fa-solid fa-star"></i> KOL Performance</span>
+            <span class="ba-pill" data-goto="ba-event"><i class="fa-solid fa-calendar-check"></i> Event Activation</span>
+            <span class="ba-pill" data-goto="ba-sobiz"><i class="fa-solid fa-store"></i> Sobiz Performance</span>
+            <span class="ba-pill" data-goto="ba-webinar"><i class="fa-solid fa-video"></i> Webinar Online</span>
+            <span class="ba-pill" data-goto="ba-media"><i class="fa-solid fa-newspaper"></i> Media Engagement</span>
+            <span class="ba-pill" data-goto="ba-sentiment"><i class="fa-solid fa-heart-pulse"></i> Brand Sentiment</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== BA - KOL Performance ====== -->
+    <div id="page-ba-kol" class="page">
+      <div class="page-header"><h1>KOL Performance</h1></div>
+      <div class="cards-grid four-col">
+        <div class="stat-card sm" style="--accent:#6366f1"><div class="stat-card-icon"><i class="fa-solid fa-star"></i></div><div class="stat-card-body"><div class="stat-label">Total Konten KOL (YTD)</div><div class="stat-value small" data-target="88">0</div><div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> Excel 2026</div></div></div>
+        <div class="stat-card sm" style="--accent:#0ea5e9"><div class="stat-card-icon"><i class="fa-solid fa-eye"></i></div><div class="stat-card-body"><div class="stat-label">Total Impression</div><div class="stat-value small" data-target="396848">0</div><div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> Excel 2026</div></div></div>
+        <div class="stat-card sm" style="--accent:#10b981"><div class="stat-card-icon"><i class="fa-solid fa-heart"></i></div><div class="stat-card-body"><div class="stat-label">Total Engagement</div><div class="stat-value small" data-target="35567">0</div><div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> Excel 2026</div></div></div>
+        <div class="stat-card sm" style="--accent:#f59e0b"><div class="stat-card-icon"><i class="fa-solid fa-thumbs-up"></i></div><div class="stat-card-body"><div class="stat-label">Total Like</div><div class="stat-value small" data-target="16444">0</div><div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> Excel 2026</div></div></div>
+      </div>
+      <div class="charts-row"><div class="chart-card" style="grid-column:1 / -1"><div class="chart-card-header"><div><h3>KOL Trend Bulanan 2026</h3><p>Impression, Engagement &amp; Like</p></div></div><div class="chart-wrap"><canvas id="kolChart"></canvas></div></div></div>
+
+      <div class="ba-page-bar">
+        <div class="kpi-section-title" style="margin:0"><i class="fa-solid fa-database"></i> Manajemen Data KOL (Tersimpan)</div>
+        <div class="ba-input-actions">
+          <input type="text" id="kolSearch" class="search-input" placeholder="Cari data...">
+          <button class="btn-primary sm" id="btnInputKol"><i class="fa-solid fa-plus"></i> Input KOL</button>
+          <button class="btn-danger btn-sm" id="kolDeleteAll"><i class="fa-solid fa-trash"></i> Hapus Semua</button>
+        </div>
+      </div>
+      <div class="ba-analytics-grid">
+        <div class="ba-stat-card"><div class="ba-stat-label">Total Campaign</div><div class="ba-stat-value" id="kolTotalCampaign">0</div></div>
+        <div class="ba-stat-card"><div class="ba-stat-label">Total Impression</div><div class="ba-stat-value" id="kolTotalImpression">0</div></div>
+        <div class="ba-stat-card"><div class="ba-stat-label">Total Engagement</div><div class="ba-stat-value" id="kolTotalEngagement">0</div></div>
+        <div class="ba-stat-card"><div class="ba-stat-label">Avg Eng Rate</div><div class="ba-stat-value" id="kolAvgEngRate">0%</div></div>
+      </div>
+      <div class="table-card"><div class="table-wrap"><table class="data-table">
+        <thead><tr><th>Campaign</th><th>KOL</th><th>Platform</th><th>Impression</th><th>Engagement</th><th>Like</th><th>ER%</th><th>Area</th><th>Bulan</th><th>Aksi</th></tr></thead>
+        <tbody id="kolTableBody"></tbody>
+      </table></div></div>
+    </div>
+
+    <!-- ====== BA - Event Activation ====== -->
+    <div id="page-ba-event" class="page">
+      <div class="page-header"><h1>Event Activation</h1></div>
+      <div class="cards-grid four-col">
+        <div class="stat-card sm" style="--accent:#0ea5e9"><div class="stat-card-icon"><i class="fa-solid fa-calendar-check"></i></div><div class="stat-card-body"><div class="stat-label">Total Event (YTD)</div><div class="stat-value small" data-target="12">0</div><div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> Excel 2026</div></div></div>
+        <div class="stat-card sm" style="--accent:#6366f1"><div class="stat-card-icon"><i class="fa-solid fa-users"></i></div><div class="stat-card-body"><div class="stat-label">Total Peserta</div><div class="stat-value small" data-target="485">0</div><div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> Excel 2026</div></div></div>
+        <div class="stat-card sm" style="--accent:#10b981"><div class="stat-card-icon"><i class="fa-solid fa-hand-point-up"></i></div><div class="stat-card-body"><div class="stat-label">LOP (Leads)</div><div class="stat-value small" data-target="49">0</div><div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> Excel 2026</div></div></div>
+        <div class="stat-card sm" style="--accent:#f59e0b"><div class="stat-card-icon"><i class="fa-solid fa-sack-dollar"></i></div><div class="stat-card-body"><div class="stat-label">Sales (PS)</div><div class="stat-value small" data-target="7">0</div><div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> Excel 2026</div></div></div>
+      </div>
+      <div class="charts-row"><div class="chart-card" style="grid-column:1 / -1"><div class="chart-card-header"><div><h3>Event Funnel Bulanan 2026</h3><p>Approach → Event → Peserta → LOP → Agree → PS</p></div></div><div class="chart-wrap"><canvas id="eventChart"></canvas></div></div></div>
+
+      <div class="ba-page-bar">
+        <div class="kpi-section-title" style="margin:0"><i class="fa-solid fa-database"></i> Manajemen Data Event (Tersimpan)</div>
+        <div class="ba-input-actions">
+          <input type="text" id="eventSearch" class="search-input" placeholder="Cari data...">
+          <button class="btn-primary sm" id="btnInputEvent"><i class="fa-solid fa-plus"></i> Input Event</button>
+          <button class="btn-danger btn-sm" id="eventDeleteAll"><i class="fa-solid fa-trash"></i> Hapus Semua</button>
+        </div>
+      </div>
+      <div class="ba-analytics-grid">
+        <div class="ba-stat-card"><div class="ba-stat-label">Total Event</div><div class="ba-stat-value" id="eventTotalCount">0</div></div>
+        <div class="ba-stat-card"><div class="ba-stat-label">Total Peserta</div><div class="ba-stat-value" id="eventTotalPeserta">0</div></div>
+        <div class="ba-stat-card"><div class="ba-stat-label">Total PS</div><div class="ba-stat-value" id="eventTotalPS">0</div></div>
+        <div class="ba-stat-card"><div class="ba-stat-label">Avg Close Rate</div><div class="ba-stat-value" id="eventAvgCloseRate">0%</div></div>
+      </div>
+      <div class="table-card"><div class="table-wrap"><table class="data-table">
+        <thead><tr><th>Nama Event</th><th>Approach</th><th>Event</th><th>Peserta</th><th>LOP</th><th>Agree</th><th>PS</th><th>Close%</th><th>Area</th><th>Bulan</th><th>Aksi</th></tr></thead>
+        <tbody id="eventTableBody"></tbody>
+      </table></div></div>
+    </div>
+
+    <!-- ====== BA - Sobiz Performance ====== -->
+    <div id="page-ba-sobiz" class="page">
+      <div class="page-header"><h1>Sobiz Performance</h1></div>
+      <div class="cards-grid four-col">
+        <div class="stat-card sm" style="--accent:#10b981"><div class="stat-card-icon"><i class="fa-solid fa-store"></i></div><div class="stat-card-body"><div class="stat-label">Total Registrasi (YTD)</div><div class="stat-value small" data-target="39">0</div><div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> Excel 2026</div></div></div>
+        <div class="stat-card sm" style="--accent:#6366f1"><div class="stat-card-icon"><i class="fa-solid fa-handshake"></i></div><div class="stat-card-body"><div class="stat-label">Total Leads</div><div class="stat-value small" data-target="36">0</div><div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> Excel 2026</div></div></div>
+        <div class="stat-card sm" style="--accent:#f59e0b"><div class="stat-card-icon"><i class="fa-solid fa-thumbs-up"></i></div><div class="stat-card-body"><div class="stat-label">Total Agree</div><div class="stat-value small" data-target="30">0</div><div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> Excel 2026</div></div></div>
+        <div class="stat-card sm" style="--accent:#0ea5e9"><div class="stat-card-icon"><i class="fa-solid fa-sack-dollar"></i></div><div class="stat-card-body"><div class="stat-label">Total Sales (PS)</div><div class="stat-value small" data-target="27">0</div><div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> Excel 2026</div></div></div>
+      </div>
+      <div class="charts-row"><div class="chart-card" style="grid-column:1 / -1"><div class="chart-card-header"><div><h3>Sobiz Trend Bulanan 2026</h3><p>Registrasi, Leads, Agree &amp; PS</p></div></div><div class="chart-wrap"><canvas id="sobizChart"></canvas></div></div></div>
+
+      <div class="ba-page-bar">
+        <div class="kpi-section-title" style="margin:0"><i class="fa-solid fa-database"></i> Manajemen Data Sobiz (Tersimpan)</div>
+        <div class="ba-input-actions">
+          <input type="text" id="sobizSearch" class="search-input" placeholder="Cari data...">
+          <button class="btn-primary sm" id="btnInputSobiz"><i class="fa-solid fa-plus"></i> Input Sobiz</button>
+          <button class="btn-danger btn-sm" id="sobizDeleteAll"><i class="fa-solid fa-trash"></i> Hapus Semua</button>
+        </div>
+      </div>
+      <div class="ba-analytics-grid">
+        <div class="ba-stat-card"><div class="ba-stat-label">Total Registrasi</div><div class="ba-stat-value" id="sobizTotalReg">0</div></div>
+        <div class="ba-stat-card"><div class="ba-stat-label">Total Leads</div><div class="ba-stat-value" id="sobizTotalLeads">0</div></div>
+        <div class="ba-stat-card"><div class="ba-stat-label">Total PS</div><div class="ba-stat-value" id="sobizTotalPS">0</div></div>
+        <div class="ba-stat-card"><div class="ba-stat-label">Avg Close Rate</div><div class="ba-stat-value" id="sobizAvgCloseRate">0%</div></div>
+      </div>
+      <div class="table-card"><div class="table-wrap"><table class="data-table">
+        <thead><tr><th>Registrasi</th><th>Leads</th><th>Lead%</th><th>Agree</th><th>Agree%</th><th>PS</th><th>Close%</th><th>Area</th><th>Bulan</th><th>Aksi</th></tr></thead>
+        <tbody id="sobizTableBody"></tbody>
+      </table></div></div>
+    </div>
+
+    <!-- ====== BA - Webinar Online ====== -->
+    <div id="page-ba-webinar" class="page">
+      <div class="page-header"><h1>Webinar Online</h1></div>
+      <div class="cards-grid four-col">
+        <div class="stat-card sm" style="--accent:#8b5cf6"><div class="stat-card-icon"><i class="fa-solid fa-video"></i></div><div class="stat-card-body"><div class="stat-label">Total Aktivasi (YTD)</div><div class="stat-value small" data-target="20">0</div><div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> Excel 2026</div></div></div>
+        <div class="stat-card sm" style="--accent:#6366f1"><div class="stat-card-icon"><i class="fa-solid fa-users"></i></div><div class="stat-card-body"><div class="stat-label">Total Peserta</div><div class="stat-value small" data-target="1475">0</div><div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> Excel 2026</div></div></div>
+        <div class="stat-card sm" style="--accent:#0ea5e9"><div class="stat-card-icon"><i class="fa-solid fa-paper-plane"></i></div><div class="stat-card-body"><div class="stat-label">Total Blasting</div><div class="stat-value small" data-target="47">0</div><div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> Excel 2026</div></div></div>
+        <div class="stat-card sm" style="--accent:#10b981"><div class="stat-card-icon"><i class="fa-solid fa-user-plus"></i></div><div class="stat-card-body"><div class="stat-label">Leads dari Webinar</div><div class="stat-value small" data-target="3">0</div><div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> Excel 2026</div></div></div>
+      </div>
+      <div class="charts-row"><div class="chart-card" style="grid-column:1 / -1"><div class="chart-card-header"><div><h3>Webinar Trend Bulanan 2026</h3><p>Aktivasi, Peserta, Blasting &amp; Leads</p></div></div><div class="chart-wrap"><canvas id="webinarChart"></canvas></div></div></div>
+
+      <div class="ba-page-bar">
+        <div class="kpi-section-title" style="margin:0"><i class="fa-solid fa-database"></i> Manajemen Data Webinar (Tersimpan)</div>
+        <div class="ba-input-actions">
+          <input type="text" id="webinarSearch" class="search-input" placeholder="Cari data...">
+          <button class="btn-primary sm" id="btnInputWebinar"><i class="fa-solid fa-plus"></i> Input Webinar</button>
+          <button class="btn-danger btn-sm" id="webinarDeleteAll"><i class="fa-solid fa-trash"></i> Hapus Semua</button>
+        </div>
+      </div>
+      <div class="ba-analytics-grid">
+        <div class="ba-stat-card"><div class="ba-stat-label">Total Webinar</div><div class="ba-stat-value" id="webinarTotalCount">0</div></div>
+        <div class="ba-stat-card"><div class="ba-stat-label">Total Peserta</div><div class="ba-stat-value" id="webinarTotalPeserta">0</div></div>
+        <div class="ba-stat-card"><div class="ba-stat-label">Total Leads</div><div class="ba-stat-value" id="webinarTotalLeads">0</div></div>
+        <div class="ba-stat-card"><div class="ba-stat-label">Avg Sales Conv</div><div class="ba-stat-value" id="webinarAvgSalesConv">0%</div></div>
+      </div>
+      <div class="table-card"><div class="table-wrap"><table class="data-table">
+        <thead><tr><th>Webinar</th><th>Aktivasi</th><th>Peserta</th><th>Att%</th><th>Blasting</th><th>Leads</th><th>Conv%</th><th>PS</th><th>Area</th><th>Bulan</th><th>Aksi</th></tr></thead>
+        <tbody id="webinarTableBody"></tbody>
+      </table></div></div>
+    </div>
+
+    <!-- ====== BA - Enterprise Media Engagement ====== -->
+    <div id="page-ba-media" class="page">
+      <div class="page-header"><h1>Enterprise Media Engagement</h1></div>
+      <div class="cards-grid four-col">
+        <div class="stat-card sm" style="--accent:#ef4444"><div class="stat-card-icon"><i class="fa-solid fa-newspaper"></i></div><div class="stat-card-body"><div class="stat-label">Total NR (YTD)</div><div class="stat-value small" data-target="1535">0</div><div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> Excel 2026</div></div></div>
+        <div class="stat-card sm" style="--accent:#6366f1"><div class="stat-card-icon"><i class="fa-solid fa-tv"></i></div><div class="stat-card-body"><div class="stat-label">Portal Telerelease</div><div class="stat-value small" data-target="14605">0</div><div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> Excel 2026</div></div></div>
+        <div class="stat-card sm" style="--accent:#0ea5e9"><div class="stat-card-icon"><i class="fa-solid fa-layer-group"></i></div><div class="stat-card-body"><div class="stat-label">Total Coverage</div><div class="stat-value small" data-target="16140">0</div><div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> Excel 2026</div></div></div>
+        <div class="stat-card sm" style="--accent:#10b981"><div class="stat-card-icon"><i class="fa-solid fa-chart-simple"></i></div><div class="stat-card-body"><div class="stat-label">Rata-rata / Bulan</div><div class="stat-value small" data-target="3228">0</div><div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> Coverage</div></div></div>
+      </div>
+      <div class="charts-row"><div class="chart-card" style="grid-column:1 / -1"><div class="chart-card-header"><div><h3>Media Coverage Bulanan 2026</h3><p>NR &amp; Portal Telerelease</p></div></div><div class="chart-wrap"><canvas id="mediaChart"></canvas></div></div></div>
+
+      <div class="ba-page-bar">
+        <div class="kpi-section-title" style="margin:0"><i class="fa-solid fa-database"></i> Manajemen Data Media (Tersimpan)</div>
+        <div class="ba-input-actions">
+          <input type="text" id="mediaSearch" class="search-input" placeholder="Cari data...">
+          <button class="btn-primary sm" id="btnInputMedia"><i class="fa-solid fa-plus"></i> Input Media</button>
+          <button class="btn-danger btn-sm" id="mediaDeleteAll"><i class="fa-solid fa-trash"></i> Hapus Semua</button>
+        </div>
+      </div>
+      <div class="ba-analytics-grid">
+        <div class="ba-stat-card"><div class="ba-stat-label">Total NR</div><div class="ba-stat-value" id="mediaTotalNR">0</div></div>
+        <div class="ba-stat-card"><div class="ba-stat-label">Total Portal</div><div class="ba-stat-value" id="mediaTotalPortal">0</div></div>
+        <div class="ba-stat-card"><div class="ba-stat-label">Total Reach</div><div class="ba-stat-value" id="mediaTotalReach">0</div></div>
+        <div class="ba-stat-card"><div class="ba-stat-label">Avg Reach</div><div class="ba-stat-value" id="mediaAvgReach">0</div></div>
+      </div>
+      <div class="table-card"><div class="table-wrap"><table class="data-table">
+        <thead><tr><th>NR</th><th>Portal</th><th>Reach</th><th>Area</th><th>Bulan</th><th>Aksi</th></tr></thead>
+        <tbody id="mediaTableBody"></tbody>
+      </table></div></div>
+    </div>
+
+    <!-- ====== BA - Brand Sentiment ====== -->
+    <div id="page-ba-sentiment" class="page">
+      <div class="page-header"><h1>Brand Sentiment</h1></div>
+      <div class="cards-grid four-col">
+        <div class="stat-card sm" style="--accent:#10b981"><div class="stat-card-icon"><i class="fa-solid fa-face-smile"></i></div><div class="stat-card-body"><div class="stat-label">Positif (YTD)</div><div class="stat-value small" data-target="1129">0</div><div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> Excel 2026</div></div></div>
+        <div class="stat-card sm" style="--accent:#64748b"><div class="stat-card-icon"><i class="fa-solid fa-face-meh"></i></div><div class="stat-card-body"><div class="stat-label">Netral (YTD)</div><div class="stat-value small" data-target="1370">0</div><div class="stat-change"><i class="fa-solid fa-minus"></i> Excel 2026</div></div></div>
+        <div class="stat-card sm" style="--accent:#ef4444"><div class="stat-card-icon"><i class="fa-solid fa-face-frown"></i></div><div class="stat-card-body"><div class="stat-label">Negatif (YTD)</div><div class="stat-value small" data-target="44">0</div><div class="stat-change down"><i class="fa-solid fa-arrow-trend-down"></i> Excel 2026</div></div></div>
+        <div class="stat-card sm" style="--accent:#6366f1"><div class="stat-card-icon"><i class="fa-solid fa-comments"></i></div><div class="stat-card-body"><div class="stat-label">Total Mention</div><div class="stat-value small" data-target="2533">0</div><div class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> Excel 2026</div></div></div>
+      </div>
+      <div class="charts-row">
+        <div class="chart-card"><div class="chart-card-header"><div><h3>Sentiment Share</h3><p>Positif / Netral / Negatif</p></div></div><div class="chart-wrap"><canvas id="sentimentPieChart"></canvas></div></div>
+        <div class="chart-card"><div class="chart-card-header"><div><h3>Mention Trend Bulanan 2026</h3><p>Volume mention</p></div></div><div class="chart-wrap"><canvas id="sentimentChart"></canvas></div></div>
+      </div>
+
+      <div class="ba-page-bar">
+        <div class="kpi-section-title" style="margin:0"><i class="fa-solid fa-database"></i> Manajemen Data Sentiment (Tersimpan)</div>
+        <div class="ba-input-actions">
+          <input type="text" id="sentimentSearch" class="search-input" placeholder="Cari data...">
+          <button class="btn-primary sm" id="btnInputSentiment"><i class="fa-solid fa-plus"></i> Input Sentiment</button>
+          <button class="btn-danger btn-sm" id="sentimentDeleteAll"><i class="fa-solid fa-trash"></i> Hapus Semua</button>
+        </div>
+      </div>
+      <div class="ba-analytics-grid">
+        <div class="ba-stat-card"><div class="ba-stat-label">Total Mention</div><div class="ba-stat-value" id="sentimentTotalMention">0</div></div>
+        <div class="ba-stat-card"><div class="ba-stat-label">Positif %</div><div class="ba-stat-value" id="sentimentPositivePct">0%</div></div>
+        <div class="ba-stat-card"><div class="ba-stat-label">Netral %</div><div class="ba-stat-value" id="sentimentNeutralPct">0%</div></div>
+        <div class="ba-stat-card"><div class="ba-stat-label">Negatif %</div><div class="ba-stat-value" id="sentimentNegativePct">0%</div></div>
+      </div>
+      <div class="table-card"><div class="table-wrap"><table class="data-table">
+        <thead><tr><th>Mention</th><th>Positif</th><th>Pos%</th><th>Netral</th><th>Net%</th><th>Negatif</th><th>Neg%</th><th>Area</th><th>Bulan</th><th>Aksi</th></tr></thead>
+        <tbody id="sentimentTableBody"></tbody>
+      </table></div></div>
+    </div>
+
+    <!-- ====== BA - Data Base Joinx ====== -->
+    <div id="page-ba-joinx" class="page">
+      <div class="page-header"><h1>Data Base Joinx</h1></div>
+      <div class="ba-analytics-grid">
+        <div class="ba-stat-card"><div class="ba-stat-label">Total Kegiatan</div><div class="ba-stat-value" id="joinxTotalCount">0</div></div>
+        <div class="ba-stat-card"><div class="ba-stat-label">Total Peserta</div><div class="ba-stat-value" id="joinxTotalPeserta">0</div></div>
+        <div class="ba-stat-card"><div class="ba-stat-label">Sudah Dipublikasikan</div><div class="ba-stat-value" id="joinxTotalPublished">0</div></div>
+        <div class="ba-stat-card"><div class="ba-stat-label">Dalam Proses</div><div class="ba-stat-value" id="joinxTotalProses">0</div></div>
+      </div>
+
+      <div class="ba-page-bar">
+        <div class="kpi-section-title" style="margin:0"><i class="fa-solid fa-database"></i> Manajemen Data Base Joinx (Tersimpan)</div>
+        <div class="ba-input-actions">
+          <input type="text" id="joinxSearch" class="search-input" placeholder="Cari data...">
+          <button class="btn-primary sm" id="btnInputJoinx"><i class="fa-solid fa-plus"></i> Input Kegiatan</button>
+          <button class="btn-danger btn-sm" id="joinxDeleteAll"><i class="fa-solid fa-trash"></i> Hapus Semua</button>
+        </div>
+      </div>
+
+      <div class="table-card"><div class="table-wrap"><table class="data-table">
+        <thead><tr>
+          <th>Tanggal</th><th>Regional/Witel</th><th>Join</th><th>Sosmed</th><th>Tema</th>
+          <th>Island</th><th>Produk Layanan</th><th>Index</th><th>Unit</th><th>Raw/Aset</th>
+          <th>Status Publikasi</th><th>Tgl Posting</th><th>Peserta</th><th>Evident</th><th>Aksi</th>
+        </tr></thead>
+        <tbody id="joinxTableBody"></tbody>
+      </table></div></div>
+    </div>
+
+    <!-- ====== DATA INPUT PAGE ====== -->
+    <div id="page-data-input" class="page">
+      <div class="page-header"><h1>Data Input</h1></div>
+      <div class="input-tabs">
+        <button class="input-tab active" data-input="excel">Upload Excel</button>
+        <button class="input-tab" data-input="sosmed">Input Sosmed</button>
+        <button class="input-tab" data-input="ads">Input Ads</button>
+      </div>
+
+      <div class="input-form-card" id="input-excel">
+        <h3><i class="fa-solid fa-file-excel"></i> Upload &amp; Baca File Excel</h3>
+        <div class="section-note"><i class="fa-solid fa-circle-info"></i> Upload file .xlsx Anda (mis. <strong>YTD SOSMED</strong> atau <strong>Data Pilar 2</strong>). File akan dibaca langsung di browser — semua sheet bisa dilihat tanpa upload ke server.</div>
+        <div class="upload-zone" id="uploadZone">
+          <i class="fa-solid fa-cloud-arrow-up"></i>
+          <p>Drag &amp; Drop file Excel di sini</p>
+          <span>atau klik untuk memilih file</span>
+          <small>Mendukung: .xlsx, .xls, .csv</small>
+          <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv" hidden>
+        </div>
+        <div id="excelPreviewArea"></div>
+      </div>
+
+      <div class="input-form-card hidden" id="input-sosmed">
+        <h3><i class="fa-solid fa-share-nodes"></i> Input Data Social Media</h3>
+        <div class="form-grid">
+          <div class="form-group"><label>Tahun</label><select class="form-control" id="inSmYear"><option>2060</option><option>2059</option><option>2058</option><option>2057</option><option>2056</option><option>2055</option><option>2054</option><option>2053</option><option>2052</option><option>2051</option><option>2050</option><option>2049</option><option>2048</option><option>2047</option><option>2046</option><option>2045</option><option>2044</option><option>2043</option><option>2042</option><option>2041</option><option>2040</option><option>2039</option><option>2038</option><option>2037</option><option>2036</option><option>2035</option><option>2034</option><option>2033</option><option>2032</option><option>2031</option><option>2030</option><option>2029</option><option>2028</option><option>2027</option><option selected>2026</option><option>2025</option></select></div>
+          <div class="form-group"><label>Bulan</label><select class="form-control" id="inSmMonth"><option>Januari</option><option>Februari</option><option>Maret</option><option>April</option><option>Mei</option><option>Juni</option><option>Juli</option><option>Agustus</option><option>September</option><option>Oktober</option><option>November</option><option>Desember</option></select></div>
+          <div class="form-group"><label>Area</label><select class="form-control" id="inSmArea"><option>Area 1</option><option>Area 2</option></select></div>
+          <div class="form-group"><label>Platform</label><select class="form-control" id="inSmPlatform"><option>Instagram</option><option>Facebook</option><option>TikTok</option><option>Youtube</option><option>Twitter</option><option>Linkedin</option></select></div>
+          <div class="form-group"><label>Followers</label><input type="number" class="form-control" id="inSmFoll" placeholder="12500"></div>
+          <div class="form-group"><label>Total Post</label><input type="number" class="form-control" id="inSmPost" placeholder="48"></div>
+          <div class="form-group"><label>Impression</label><input type="number" class="form-control" id="inSmImp" placeholder="284100"></div>
+          <div class="form-group"><label>Engagement</label><input type="number" class="form-control" id="inSmEng" placeholder="4230"></div>
+        </div>
+        <button class="btn-primary" id="btnSaveSosmed"><i class="fa-solid fa-save"></i> Simpan Data</button>
+        <div class="ba-page-bar" style="margin-top:24px">
+          <div class="kpi-section-title" style="margin:0"><i class="fa-solid fa-database"></i> Data Sosmed Manual Tersimpan</div>
+          <button class="btn-danger btn-sm" id="smManualDeleteAll"><i class="fa-solid fa-trash"></i> Hapus Semua</button>
+        </div>
+        <div class="table-card"><div class="table-wrap"><table class="data-table">
+          <thead><tr><th>Platform</th><th>Area</th><th>Followers</th><th>Post</th><th>Impression</th><th>Engagement</th><th>Bulan</th><th>Tahun</th><th>Aksi</th></tr></thead>
+          <tbody id="smManualBody"></tbody>
+        </table></div></div>
+      </div>
+
+      <div class="input-form-card hidden" id="input-ads">
+        <h3><i class="fa-solid fa-rectangle-ad"></i> Input Data Ads</h3>
+        <div class="form-grid">
+          <div class="form-group"><label>Tahun</label><select class="form-control" id="inAdsYear"><option>2060</option><option>2059</option><option>2058</option><option>2057</option><option>2056</option><option>2055</option><option>2054</option><option>2053</option><option>2052</option><option>2051</option><option>2050</option><option>2049</option><option>2048</option><option>2047</option><option>2046</option><option>2045</option><option>2044</option><option>2043</option><option>2042</option><option>2041</option><option>2040</option><option>2039</option><option>2038</option><option>2037</option><option>2036</option><option>2035</option><option>2034</option><option>2033</option><option>2032</option><option>2031</option><option>2030</option><option>2029</option><option>2028</option><option>2027</option><option selected>2026</option><option>2025</option><option>2024</option></select></div>
+          <div class="form-group"><label>Bulan</label><select class="form-control" id="inAdsMonth"><option>Januari</option><option>Februari</option><option>Maret</option><option>April</option><option>Mei</option><option>Juni</option><option>Juli</option><option>Agustus</option><option>September</option><option>Oktober</option><option>November</option><option>Desember</option></select></div>
+          <div class="form-group"><label>Impression</label><input type="number" class="form-control" id="inAdsImp" placeholder="2015763"></div>
+          <div class="form-group"><label>Traffic (Click)</label><input type="number" class="form-control" id="inAdsTraffic" placeholder="24368"></div>
+          <div class="form-group"><label>Leads</label><input type="number" class="form-control" id="inAdsLeads" placeholder="148"></div>
+          <div class="form-group"><label>Valid Leads</label><input type="number" class="form-control" id="inAdsValid" placeholder="95"></div>
+          <div class="form-group"><label>Verified Leads</label><input type="number" class="form-control" id="inAdsVerified" placeholder="47"></div>
+          <div class="form-group"><label>Agree</label><input type="number" class="form-control" id="inAdsAgree" placeholder="45"></div>
+          <div class="form-group"><label>Sales (PS)</label><input type="number" class="form-control" id="inAdsPS" placeholder="31"></div>
+          <div class="form-group"><label>Total Spend (Rp)</label><input type="number" class="form-control" id="inAdsSpend" placeholder="11502373"></div>
+        </div>
+        <button class="btn-primary" id="btnSaveAds"><i class="fa-solid fa-save"></i> Simpan Data</button>
+        <div class="ba-page-bar" style="margin-top:24px">
+          <div class="kpi-section-title" style="margin:0"><i class="fa-solid fa-database"></i> Data Ads Manual Tersimpan</div>
+          <button class="btn-danger btn-sm" id="adsManualDeleteAll"><i class="fa-solid fa-trash"></i> Hapus Semua</button>
+        </div>
+        <div class="table-card"><div class="table-wrap"><table class="data-table">
+          <thead><tr><th>Bulan</th><th>Tahun</th><th>Impression</th><th>Traffic</th><th>Leads</th><th>Valid</th><th>PS</th><th>Spend</th><th>CPL</th><th>Aksi</th></tr></thead>
+          <tbody id="adsManualBody"></tbody>
+        </table></div></div>
+      </div>
+    </div>
+
+    <!-- ====== SETTINGS PAGE ====== -->
+    <div id="page-settings" class="page">
+      <div class="page-header"><h1>Settings</h1></div>
+      <div class="settings-grid">
+        <div class="settings-card">
+          <div class="settings-icon"><i class="fa-solid fa-users-gear"></i></div>
+          <h3>User Management</h3>
+          <p>Kelola akses pengguna dan permission role.</p>
+          <div class="settings-list">
+            <div class="settings-item"><span><i class="fa-solid fa-circle-user"></i> Admin DMO</span><span class="badge-role admin">Super Admin</span></div>
+            <div class="settings-item"><span><i class="fa-solid fa-circle-user"></i> Tim Area 1</span><span class="badge-role editor">Editor</span></div>
+            <div class="settings-item"><span><i class="fa-solid fa-circle-user"></i> Tim Area 2</span><span class="badge-role viewer">Editor</span></div>
+          </div>
+          <button class="btn-primary sm" onclick="DMO.toast('Fitur User Management','info')"><i class="fa-solid fa-plus"></i> Add User</button>
+        </div>
+        <div class="settings-card">
+          <div class="settings-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+          <h3>Area Management</h3>
+          <p>Kelola area dan wilayah monitoring TREG 3.</p>
+          <div class="settings-list">
+            <div class="settings-item"><span><i class="fa-solid fa-location-dot"></i> Area 1 – Jateng DIY</span><span class="status-dot green"></span></div>
+            <div class="settings-item"><span><i class="fa-solid fa-location-dot"></i> Area 2 – JBN</span><span class="status-dot green"></span></div>
+          </div>
+          <button class="btn-primary sm" onclick="DMO.toast('Fitur Add Area','info')"><i class="fa-solid fa-plus"></i> Add Area</button>
+        </div>
+        <div class="settings-card">
+          <div class="settings-icon"><i class="fa-solid fa-bullseye"></i></div>
+          <h3>Target KPI</h3>
+          <p>Ubah target KPI yang dipakai di halaman KPI Monitoring.</p>
+          <div class="settings-list">
+            <div class="settings-item"><span><i class="fa-solid fa-user-plus"></i> Target Leads (YTD)</span><input type="number" class="form-control" style="width:110px" id="tgtLeads" value="3000"></div>
+            <div class="settings-item"><span><i class="fa-solid fa-sack-dollar"></i> Target Sales (YTD)</span><input type="number" class="form-control" style="width:110px" id="tgtSales" value="250"></div>
+            <div class="settings-item"><span><i class="fa-solid fa-users"></i> Target Followers</span><input type="number" class="form-control" style="width:110px" id="tgtFollowers" value="50000"></div>
+            <div class="settings-item"><span><i class="fa-solid fa-heart"></i> Target Engagement</span><input type="number" class="form-control" style="width:110px" id="tgtEngagement" value="200000"></div>
+          </div>
+          <button class="btn-primary sm" id="btnSaveTargets"><i class="fa-solid fa-save"></i> Simpan Target</button>
+        </div>
+        <div class="settings-card">
+          <div class="settings-icon"><i class="fa-solid fa-share-nodes"></i></div>
+          <h3>Platform Management</h3>
+          <p>Kelola platform social media yang dimonitor.</p>
+          <div class="settings-list">
+            <div class="settings-item"><span><i class="fa-brands fa-instagram" style="color:#e1306c"></i> Instagram</span><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+            <div class="settings-item"><span><i class="fa-brands fa-facebook" style="color:#1877f2"></i> Facebook</span><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+            <div class="settings-item"><span><i class="fa-brands fa-tiktok"></i> TikTok</span><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+            <div class="settings-item"><span><i class="fa-brands fa-youtube" style="color:#ff0000"></i> YouTube</span><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+            <div class="settings-item"><span><i class="fa-brands fa-x-twitter"></i> Twitter / X</span><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+            <div class="settings-item"><span><i class="fa-brands fa-linkedin" style="color:#0077b5"></i> LinkedIn</span><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+          </div>
+        </div>
+        <div class="settings-card">
+          <div class="settings-icon"><i class="fa-solid fa-database"></i></div>
+          <h3>Manajemen Data Tersimpan</h3>
+          <p>Reset seluruh data input manual (KOL, Event, Sobiz, dll) yang tersimpan di browser ini.</p>
+          <div class="settings-list">
+            <div class="settings-item"><span><i class="fa-solid fa-floppy-disk"></i> Penyimpanan lokal</span><span class="badge-role editor" id="storageStat">0 record</span></div>
+          </div>
+          <button class="btn-danger btn-sm" id="btnResetAll"><i class="fa-solid fa-trash"></i> Reset Semua Data Manual</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ============ BRAND ACTIVATION INPUT MODALS ============ -->
+
+<!-- KOL Modal -->
+<div class="modal" id="modalKolInput">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2><i class="fa-solid fa-bullhorn"></i> Input Data KOL / Influencer</h2>
+      <button type="button" class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form class="modal-form" id="formKolInput">
+      <div class="form-group-row">
+        <div class="form-group"><label>Nama Campaign</label><input type="text" id="kolCampaignName" required placeholder="cth: Campaign Ramadhan"></div>
+        <div class="form-group"><label>Nama KOL</label><input type="text" id="kolName" required placeholder="cth: @influencer"></div>
+      </div>
+      <div class="form-group-row">
+        <div class="form-group"><label>Platform</label><select id="kolPlatform"><option>Instagram</option><option>TikTok</option><option>Youtube</option><option>Facebook</option><option>Twitter/X</option></select></div>
+        <div class="form-group"><label>Impression</label><input type="number" id="kolImpression" required min="0" placeholder="0"></div>
+      </div>
+      <div class="form-group-row">
+        <div class="form-group"><label>Engagement</label><input type="number" id="kolEngagement" required min="0" placeholder="0"></div>
+        <div class="form-group"><label>Like</label><input type="number" id="kolLikes" required min="0" placeholder="0"></div>
+      </div>
+      <div class="form-group-row">
+        <div class="form-group"><label>Area</label><select id="kolArea"><option>Area 1 (Jateng DIY)</option><option>Area 2 (JBN)</option></select></div>
+        <div class="form-group"><label>Bulan</label><select id="kolMonth"><option>Jan</option><option>Feb</option><option>Mar</option><option>Apr</option><option>Mei</option><option>Jun</option><option>Jul</option><option>Agu</option><option>Sep</option><option>Okt</option><option>Nov</option><option>Des</option></select></div>
+        <div class="form-group"><label>Tahun</label><select id="kolYear"><option>2060</option><option>2059</option><option>2058</option><option>2057</option><option>2056</option><option>2055</option><option>2054</option><option>2053</option><option>2052</option><option>2051</option><option>2050</option><option>2049</option><option>2048</option><option>2047</option><option>2046</option><option>2045</option><option>2044</option><option>2043</option><option>2042</option><option>2041</option><option>2040</option><option>2039</option><option>2038</option><option>2037</option><option>2036</option><option>2035</option><option>2034</option><option>2033</option><option>2032</option><option>2031</option><option>2030</option><option>2029</option><option>2028</option><option>2027</option><option selected>2026</option><option>2025</option><option>2024</option></select></div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn-secondary modal-close-btn">Batal</button>
+        <button type="submit" class="btn-primary"><i class="fa-solid fa-save"></i> Simpan Data</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Event Modal -->
+<div class="modal" id="modalEventInput">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2><i class="fa-solid fa-calendar-star"></i> Input Data Event</h2>
+      <button type="button" class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form class="modal-form" id="formEventInput">
+      <div class="form-group-row full">
+        <div class="form-group"><label>Nama Event</label><input type="text" id="eventName" required placeholder="cth: Gathering Pelanggan"></div>
+      </div>
+      <div class="form-group-row">
+        <div class="form-group"><label>Approach</label><input type="number" id="eventApproach" required min="1" placeholder="0"></div>
+        <div class="form-group"><label>Jumlah Event</label><input type="number" id="eventCount" required min="1" placeholder="0"></div>
+      </div>
+      <div class="form-group-row">
+        <div class="form-group"><label>Peserta</label><input type="number" id="eventPeserta" required min="1" placeholder="0"></div>
+        <div class="form-group"><label>LOP</label><input type="number" id="eventLOP" required min="1" placeholder="0"></div>
+      </div>
+      <div class="form-group-row">
+        <div class="form-group"><label>Agree</label><input type="number" id="eventAgree" required min="1" placeholder="0"></div>
+        <div class="form-group"><label>PS</label><input type="number" id="eventPS" required min="0" placeholder="0"></div>
+      </div>
+      <div class="form-group-row">
+        <div class="form-group"><label>Area</label><select id="eventArea"><option>Area 1 (Jateng DIY)</option><option>Area 2 (JBN)</option></select></div>
+        <div class="form-group"><label>Bulan</label><select id="eventMonth"><option>Jan</option><option>Feb</option><option>Mar</option><option>Apr</option><option>Mei</option><option>Jun</option><option>Jul</option><option>Agu</option><option>Sep</option><option>Okt</option><option>Nov</option><option>Des</option></select></div>
+        <div class="form-group"><label>Tahun</label><select id="eventYear"><option>2060</option><option>2059</option><option>2058</option><option>2057</option><option>2056</option><option>2055</option><option>2054</option><option>2053</option><option>2052</option><option>2051</option><option>2050</option><option>2049</option><option>2048</option><option>2047</option><option>2046</option><option>2045</option><option>2044</option><option>2043</option><option>2042</option><option>2041</option><option>2040</option><option>2039</option><option>2038</option><option>2037</option><option>2036</option><option>2035</option><option>2034</option><option>2033</option><option>2032</option><option>2031</option><option>2030</option><option>2029</option><option>2028</option><option>2027</option><option selected>2026</option><option>2025</option><option>2024</option></select></div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn-secondary modal-close-btn">Batal</button>
+        <button type="submit" class="btn-primary"><i class="fa-solid fa-save"></i> Simpan Data</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Sobiz Modal -->
+<div class="modal" id="modalSobizInput">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2><i class="fa-solid fa-store"></i> Input Data Sobiz</h2>
+      <button type="button" class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form class="modal-form" id="formSobizInput">
+      <div class="form-group-row">
+        <div class="form-group"><label>Registrasi</label><input type="number" id="sobizReg" required min="1" placeholder="0"></div>
+        <div class="form-group"><label>Leads</label><input type="number" id="sobizLeads" required min="1" placeholder="0"></div>
+      </div>
+      <div class="form-group-row">
+        <div class="form-group"><label>Agree</label><input type="number" id="sobizAgree" required min="1" placeholder="0"></div>
+        <div class="form-group"><label>PS</label><input type="number" id="sobizPS" required min="0" placeholder="0"></div>
+      </div>
+      <div class="form-group-row">
+        <div class="form-group"><label>Area</label><select id="sobizArea"><option>Area 1 (Jateng DIY)</option><option>Area 2 (JBN)</option></select></div>
+        <div class="form-group"><label>Bulan</label><select id="sobizMonth"><option>Jan</option><option>Feb</option><option>Mar</option><option>Apr</option><option>Mei</option><option>Jun</option><option>Jul</option><option>Agu</option><option>Sep</option><option>Okt</option><option>Nov</option><option>Des</option></select></div>
+        <div class="form-group"><label>Tahun</label><select id="sobizYear"><option>2060</option><option>2059</option><option>2058</option><option>2057</option><option>2056</option><option>2055</option><option>2054</option><option>2053</option><option>2052</option><option>2051</option><option>2050</option><option>2049</option><option>2048</option><option>2047</option><option>2046</option><option>2045</option><option>2044</option><option>2043</option><option>2042</option><option>2041</option><option>2040</option><option>2039</option><option>2038</option><option>2037</option><option>2036</option><option>2035</option><option>2034</option><option>2033</option><option>2032</option><option>2031</option><option>2030</option><option>2029</option><option>2028</option><option>2027</option><option selected>2026</option><option>2025</option><option>2024</option></select></div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn-secondary modal-close-btn">Batal</button>
+        <button type="submit" class="btn-primary"><i class="fa-solid fa-save"></i> Simpan Data</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Webinar Modal -->
+<div class="modal" id="modalWebinarInput">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2><i class="fa-solid fa-video"></i> Input Data Webinar</h2>
+      <button type="button" class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form class="modal-form" id="formWebinarInput">
+      <div class="form-group-row full">
+        <div class="form-group"><label>Nama Webinar</label><input type="text" id="webinarName" required placeholder="cth: Webinar Digital Marketing"></div>
+      </div>
+      <div class="form-group-row">
+        <div class="form-group"><label>Aktivasi</label><input type="number" id="webinarAktivasi" required min="1" placeholder="0"></div>
+        <div class="form-group"><label>Peserta</label><input type="number" id="webinarPeserta" required min="1" placeholder="0"></div>
+      </div>
+      <div class="form-group-row">
+        <div class="form-group"><label>Blasting</label><input type="number" id="webinarBlasting" required min="0" placeholder="0"></div>
+        <div class="form-group"><label>Leads</label><input type="number" id="webinarLeads" required min="1" placeholder="0"></div>
+      </div>
+      <div class="form-group-row full">
+        <div class="form-group"><label>PS</label><input type="number" id="webinarPS" required min="0" placeholder="0"></div>
+      </div>
+      <div class="form-group-row">
+        <div class="form-group"><label>Area</label><select id="webinarArea"><option>Area 1 (Jateng DIY)</option><option>Area 2 (JBN)</option></select></div>
+        <div class="form-group"><label>Bulan</label><select id="webinarMonth"><option>Jan</option><option>Feb</option><option>Mar</option><option>Apr</option><option>Mei</option><option>Jun</option><option>Jul</option><option>Agu</option><option>Sep</option><option>Okt</option><option>Nov</option><option>Des</option></select></div>
+        <div class="form-group"><label>Tahun</label><select id="webinarYear"><option>2060</option><option>2059</option><option>2058</option><option>2057</option><option>2056</option><option>2055</option><option>2054</option><option>2053</option><option>2052</option><option>2051</option><option>2050</option><option>2049</option><option>2048</option><option>2047</option><option>2046</option><option>2045</option><option>2044</option><option>2043</option><option>2042</option><option>2041</option><option>2040</option><option>2039</option><option>2038</option><option>2037</option><option>2036</option><option>2035</option><option>2034</option><option>2033</option><option>2032</option><option>2031</option><option>2030</option><option>2029</option><option>2028</option><option>2027</option><option selected>2026</option><option>2025</option><option>2024</option></select></div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn-secondary modal-close-btn">Batal</button>
+        <button type="submit" class="btn-primary"><i class="fa-solid fa-save"></i> Simpan Data</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Media Modal -->
+<div class="modal" id="modalMediaInput">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2><i class="fa-solid fa-newspaper"></i> Input Data Media / Enterprise</h2>
+      <button type="button" class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form class="modal-form" id="formMediaInput">
+      <div class="form-group-row">
+        <div class="form-group"><label>News Release (NR)</label><input type="number" id="mediaNR" required min="0" placeholder="0"></div>
+        <div class="form-group"><label>Portal</label><input type="number" id="mediaPortal" required min="0" placeholder="0"></div>
+      </div>
+      <div class="form-group-row full">
+        <div class="form-group"><label>Reach</label><input type="number" id="mediaReach" required min="0" placeholder="0"></div>
+      </div>
+      <div class="form-group-row">
+        <div class="form-group"><label>Area</label><select id="mediaArea"><option>Area 1 (Jateng DIY)</option><option>Area 2 (JBN)</option></select></div>
+        <div class="form-group"><label>Bulan</label><select id="mediaMonth"><option>Jan</option><option>Feb</option><option>Mar</option><option>Apr</option><option>Mei</option><option>Jun</option><option>Jul</option><option>Agu</option><option>Sep</option><option>Okt</option><option>Nov</option><option>Des</option></select></div>
+        <div class="form-group"><label>Tahun</label><select id="mediaYear"><option>2060</option><option>2059</option><option>2058</option><option>2057</option><option>2056</option><option>2055</option><option>2054</option><option>2053</option><option>2052</option><option>2051</option><option>2050</option><option>2049</option><option>2048</option><option>2047</option><option>2046</option><option>2045</option><option>2044</option><option>2043</option><option>2042</option><option>2041</option><option>2040</option><option>2039</option><option>2038</option><option>2037</option><option>2036</option><option>2035</option><option>2034</option><option>2033</option><option>2032</option><option>2031</option><option>2030</option><option>2029</option><option>2028</option><option>2027</option><option selected>2026</option><option>2025</option><option>2024</option></select></div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn-secondary modal-close-btn">Batal</button>
+        <button type="submit" class="btn-primary"><i class="fa-solid fa-save"></i> Simpan Data</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Sentiment Modal -->
+<div class="modal" id="modalSentimentInput">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2><i class="fa-solid fa-face-smile"></i> Input Data Sentiment</h2>
+      <button type="button" class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form class="modal-form" id="formSentimentInput">
+      <div class="form-group-row">
+        <div class="form-group"><label>Total Mention</label><input type="number" id="sentimentMention" required min="1" placeholder="0"></div>
+        <div class="form-group"><label>Positif</label><input type="number" id="sentimentPositive" required min="0" placeholder="0"></div>
+      </div>
+      <div class="form-group-row">
+        <div class="form-group"><label>Negatif</label><input type="number" id="sentimentNegative" required min="0" placeholder="0"></div>
+        <div class="form-group"><label>Netral</label><input type="number" id="sentimentNeutral" required min="0" placeholder="0"></div>
+      </div>
+      <div class="form-group-row">
+        <div class="form-group"><label>Area</label><select id="sentimentArea"><option>Area 1 (Jateng DIY)</option><option>Area 2 (JBN)</option></select></div>
+        <div class="form-group"><label>Bulan</label><select id="sentimentMonth"><option>Jan</option><option>Feb</option><option>Mar</option><option>Apr</option><option>Mei</option><option>Jun</option><option>Jul</option><option>Agu</option><option>Sep</option><option>Okt</option><option>Nov</option><option>Des</option></select></div>
+        <div class="form-group"><label>Tahun</label><select id="sentimentYear"><option>2060</option><option>2059</option><option>2058</option><option>2057</option><option>2056</option><option>2055</option><option>2054</option><option>2053</option><option>2052</option><option>2051</option><option>2050</option><option>2049</option><option>2048</option><option>2047</option><option>2046</option><option>2045</option><option>2044</option><option>2043</option><option>2042</option><option>2041</option><option>2040</option><option>2039</option><option>2038</option><option>2037</option><option>2036</option><option>2035</option><option>2034</option><option>2033</option><option>2032</option><option>2031</option><option>2030</option><option>2029</option><option>2028</option><option>2027</option><option selected>2026</option><option>2025</option><option>2024</option></select></div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn-secondary modal-close-btn">Batal</button>
+        <button type="submit" class="btn-primary"><i class="fa-solid fa-save"></i> Simpan Data</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Joinx Modal -->
+<div class="modal" id="modalJoinxInput">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2><i class="fa-solid fa-database"></i> Input Data Base Joinx</h2>
+      <button type="button" class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form class="modal-form" id="formJoinxInput">
+      <div class="form-group-row">
+        <div class="form-group"><label>Tanggal</label><input type="date" id="joinxTanggal" required></div>
+        <div class="form-group"><label>Regional / Witel</label><select id="joinxWitel">
+          <option value="">— Pilih —</option>
+          <option>Indibiz JBN</option><option>Indibiz Suramadu</option><option>Indibiz Jatim Barat</option>
+          <option>Indibiz Jatim Timur</option><option>Indibiz Bali</option><option>Indibiz Nusra</option>
+          <option>Indibiz Jateng DIY</option>
+        </select></div>
+      </div>
+      <div class="form-group-row">
+        <div class="form-group"><label>Join</label><select id="joinxJoin">
+          <option value="">— Pilih —</option>
+          <option>Join Yuk</option><option>Join Insight</option><option>Join Onthespot</option>
+          <option>Join Talk/Jejak Kreatif</option><option>Media Engagement</option><option>Collaboration Community</option>
+          <option>Tips Insight Ramadhan</option><option>Recap Event</option><option>Media External</option>
+          <option>Official Account/Media Partner</option>
+        </select></div>
+        <div class="form-group"><label>Sosial Media</label><select id="joinxSosmed">
+          <option value="">— Pilih —</option>
+          <option>Instagram</option><option>Twitter</option><option>Youtube</option><option>TikTok</option>
+          <option>Semua</option><option>Portal Berita</option><option>Instagram &amp; Youtube</option>
+          <option>Official Account</option><option>Instagram &amp; Twitter</option>
+        </select></div>
+      </div>
+      <div class="form-group-row full">
+        <div class="form-group"><label>Tema</label><input type="text" id="joinxTema" placeholder="cth: Promo Ramadhan UMKM"></div>
+      </div>
+      <div class="form-group-row">
+        <div class="form-group"><label>Island</label><select id="joinxIsland">
+          <option value="">— Pilih —</option>
+          <option>Indibiz Sekolah</option><option>Indibiz Ruko</option><option>Indibiz Hotel</option>
+          <option>Indibiz Multifinance</option><option>Indibiz Health</option><option>Indibiz Ekspedisi</option>
+          <option>Indibiz Energi</option><option>Indibiz Agri</option><option>Indibiz Property</option>
+          <option>Indibiz Manufaktur</option><option>Indibiz Media &amp; Komunikasi</option>
+        </select></div>
+        <div class="form-group"><label>Produk Layanan</label><select id="joinxProduk">
+          <option value="">— Pilih —</option>
+          <option>HSI B2B</option><option>WMS</option><option>ASTINET</option><option>METRO E</option>
+          <option>PRODIGI</option><option>DATA CENTER</option><option>IP TRANSIT</option><option>COLOCATION</option>
+        </select></div>
+      </div>
+      <div class="form-group-row">
+        <div class="form-group"><label>Index</label><select id="joinxIndex">
+          <option value="">— Pilih —</option>
+          <option>REMAC</option><option>REACH</option><option>RECAP</option><option>REACT</option>
+        </select></div>
+        <div class="form-group"><label>Unit</label><select id="joinxUnit">
+          <option value="">— Pilih —</option>
+          <option>BS</option><option>GOV</option><option>Enterprise</option>
+        </select></div>
+      </div>
+      <div class="form-group-row full">
+        <div class="form-group"><label>Raw / Aset <span style="font-weight:400;color:#94a3b8;font-size:11px">(link/keterangan)</span></label><input type="text" id="joinxRaw" placeholder="cth: link Google Drive aset mentah"></div>
+      </div>
+      <div class="form-group-row">
+        <div class="form-group"><label>Status Publikasi</label><select id="joinxStatus">
+          <option>Baru</option><option>Dalam Proses</option><option>Dalam Peninjauan</option>
+          <option>Dipublikasikan</option><option>Ditangguhkan</option><option>Dijeda</option>
+        </select></div>
+        <div class="form-group"><label>Tanggal Posting</label><input type="date" id="joinxTglPosting"></div>
+      </div>
+      <div class="form-group-row">
+        <div class="form-group"><label>Jumlah Peserta</label><input type="number" id="joinxPeserta" min="0" placeholder="0"></div>
+        <div class="form-group"><label>Evident <span style="font-weight:400;color:#94a3b8;font-size:11px">(link bukti)</span></label><input type="text" id="joinxEvident" placeholder="cth: link postingan / dokumentasi"></div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn-secondary modal-close-btn">Batal</button>
+        <button type="submit" class="btn-primary"><i class="fa-solid fa-save"></i> Simpan Data</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Overlays -->
+<div class="modal-overlay" id="modalOverlay"></div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- Scripts -->
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
